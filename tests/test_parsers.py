@@ -118,3 +118,20 @@ assert not any("Kattenstamboom" in r["tekst"] for r in x["betrouwbaarheid"]["red
 x = beoordeel_alles([{"id": "t2", "soort": "kat", "naam": "Mimi", "beschrijving": "Met TICA stamboom", "fotos": ["f"], "aanbieder": {"type": "cattery"}}])[0]
 assert any("Kattenstamboom" in r["tekst"] for r in x["betrouwbaarheid"]["redenen"])
 print("tica test ok")
+
+# ---- alleen eigen foto's ----
+html = """<html><head><title>Ozzy</title></head><body><h1>Ozzy</h1>
+<img src="https://cdn.verhuisdieren.nl/images/258052/1/conversions/a-main.jpg">
+<img src="https://cdn.verhuisdieren.nl/images/258052/2/conversions/b-main.jpg">
+<h2>Vergelijkbare adoptiedieren</h2>
+<a href="/plaatsprofiel/258161-adoptiekat-zoekt-baasje-mix-x"><img src="https://cdn.verhuisdieren.nl/images/258161/9/conversions/c-thumbnail.jpg"></a>
+<a href="/plaatsprofiel/258159-adoptiehond-zoekt-baasje-mix-y"><img src="https://cdn.verhuisdieren.nl/images/258159/8/conversions/d-main.jpg"></a></body></html>"""
+verhuisdieren.haal = lambda url, timeout=25: BeautifulSoup(html, "html.parser")
+d = verhuisdieren.detail({"id": "vhd-258052", "url": "https://verhuisdieren.nl/plaatsprofiel/258052-adoptiekat-zoekt-baasje-mix-z", "soort": "kat"})
+assert [f.split("/")[4] for f in d["fotos"]] == ["258052", "258052"], d["fotos"]
+
+from common import in_link_naar_ander
+s2 = BeautifulSoup('<a href="/asieldier/katten/1-mo"><img id=a></a><a href="/asieldier/katten/2-jip"><img id=b></a><img id=c>', "html.parser")
+eigen = "https://ikzoekbaas.dierenbescherming.nl/asieldier/katten/2-jip"
+assert [in_link_naar_ander(s2.find(id=i), eigen) for i in "abc"] == [True, False, False]
+print("foto tests ok")

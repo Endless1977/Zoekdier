@@ -7,7 +7,7 @@ Op de overzichtspagina's worden de kaartjes met JavaScript geladen, de detailpag
 import datetime as dt
 import re
 
-from common import alle_kenmerken, haal, hoofdtekst, kort, label_waarden, meta
+from common import alle_kenmerken, haal, in_link_naar_ander, hoofdtekst, kort, label_waarden, meta
 
 BASIS = "https://ikzoekbaas.dierenbescherming.nl"
 NAAM = "Ik zoek baas (Dierenbescherming)"
@@ -109,6 +109,8 @@ def detail(basis):
     if og:
         fotos.append(og)
     for img in soup.find_all("img"):
+        if in_link_naar_ander(img, basis["url"]):
+            continue
         u = img.get("data-src") or img.get("src") or ""
         if "cms.dierenbescherming.nl/assets" in u and u not in fotos and not re.search(r"logo|icon|header|banner", u, re.I):
             fotos.append(u)

@@ -10,7 +10,7 @@ import json
 import re
 import urllib.parse
 
-from common import alle_kenmerken, haal, herken_soort, hoofdtekst, kort, label_waarden, lees_gegadigden, lees_prijs, meta
+from common import alle_kenmerken, haal, in_link_naar_ander, herken_soort, hoofdtekst, kort, label_waarden, lees_gegadigden, lees_prijs, meta
 from scoring import classificeer_aanbieder
 
 LABELS = ["Naam", "Ras", "Soort", "Diersoort", "Leeftijd", "Geboortedatum", "Geslacht", "Locatie", "Plaats",
@@ -68,6 +68,8 @@ def detail(bron, url):
     if og:
         fotos.append(og)
     for img in soup.find_all("img"):
+        if in_link_naar_ander(img, url):
+            continue
         u = img.get("data-src") or img.get("src") or ""
         if not u or u.startswith("data:"):
             continue

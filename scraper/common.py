@@ -181,3 +181,20 @@ def hoofdtekst(soup, eigen_url=""):
         if re.search(r"/(plaatsprofiel|asieldier)/", a["href"]) and (not eigen_url or a["href"].rstrip("/") not in eigen_url):
             a.decompose()
     return re.sub(r"\s+", " ", s.get_text(" ")).strip()
+
+
+def in_link_naar_ander(img, eigen_url, patroon=r"/(plaatsprofiel|asieldier)/"):
+    """True als de afbeelding in een link naar een ándere dierpagina staat (kaartjes 'vergelijkbare dieren')."""
+    a = img.find_parent("a", href=True)
+    if not a:
+        return False
+    doel = urllib.parse.urlparse(urllib.parse.urljoin(eigen_url or "", a["href"])).path.rstrip("/")
+    if not re.search(patroon, doel + "/"):
+        return False
+    return doel != urllib.parse.urlparse(eigen_url or "").path.rstrip("/")
+
+
+def foto_van_profiel(url, profiel_id):
+    """Verhuisdieren: https://cdn.verhuisdieren.nl/images/{profiel_id}/{foto_id}/... — geen miniaturen."""
+    m = re.search(r"/images/(\d+)/", url or "")
+    return bool(m and m.group(1) == str(profiel_id)) and "thumbnail" not in url

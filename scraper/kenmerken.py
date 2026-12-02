@@ -5,7 +5,7 @@ beschrijving, met ontkenningen ('geen medicatie', 'leishmania negatief'). Het bl
 """
 import re
 
-SCHEMA = 2  # verhogen als er nieuwe velden bijkomen: profielen worden dan opnieuw opgehaald
+SCHEMA = 3  # 3: alleen eigen foto's; verhogen als er nieuwe velden bijkomen: profielen worden dan opnieuw opgehaald
 
 KLEUREN = [
     ("zwart", r"zwart\w*|black"),

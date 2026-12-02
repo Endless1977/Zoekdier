@@ -8,7 +8,7 @@ Contactgegevens zijn op de site alleen zichtbaar voor ondersteuners (eenmalig ‚Ç
 """
 import re
 
-from common import alle_kenmerken, haal, hoofdtekst, kort, label_waarden, lees_gegadigden, lees_prijs, meta
+from common import alle_kenmerken, foto_van_profiel, haal, hoofdtekst, kort, label_waarden, lees_gegadigden, lees_prijs, meta
 
 BASIS = "https://verhuisdieren.nl"
 NAAM = "Verhuisdieren.nl"
@@ -131,12 +131,15 @@ def detail(basis):
     blok = blok.find_parent() if blok and blok.find_parent() else blok
     kop = blok.get_text(" ")[:1500] if blok else ""
     gereserveerd = basis.get("status") == "gereserveerd" or bool(re.search(r"\bgereserveerd\b", kop, re.I))
+    # alleen foto's uit de map van d√≠t profiel (cdn.../images/{id}/...): de kaartjes met
+    # 'vergelijkbare dieren' onderaan de pagina hebben foto's uit andere profielmappen
+    pid = basis["id"].split("-", 1)[1]
     fotos = []
     for img in soup.find_all("img"):
         u = img.get("data-src") or img.get("src") or ""
-        if "cdn.verhuisdieren.nl" in u and u not in fotos and not re.search(r"logo|icon|avatar", u, re.I):
+        if "cdn.verhuisdieren.nl" in u and u not in fotos and foto_van_profiel(u, pid):
             fotos.append(u)
-    if not fotos and basis.get("foto"):
+    if not fotos and basis.get("foto") and foto_van_profiel(basis["foto"], pid):
         fotos = [basis["foto"]]
     prijs_tekst = v.get("Adoptiekosten") or v.get("Vergoeding") or v.get("Adoptiebedrag") or ""
     if re.search(r"doneren", prijs_tekst, re.I):

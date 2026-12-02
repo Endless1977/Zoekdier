@@ -108,6 +108,7 @@ python tools/screenshots.py    # schermafbeeldingen (pip install playwright)
 ## Wijzigingen
 | Datum | Wijziging |
 |---|---|
+| 2026-12-03 | **Hersteld: foto's van andere dieren in de galerij.** De scraper nam ook de foto's van de kaartjes "vergelijkbare dieren" onderaan een advertentie mee. Nu komen alleen foto's van het dier zelf mee: bij Verhuisdieren alleen uit de fotomap van het profiel, bij Ik zoek baas worden foto's in links naar andere dieren overgeslagen. Bestaande Verhuisdieren-gegevens zijn meteen opgeschoond. |
 | 2026-12-03 | **Nieuw uiterlijk** in de stijl van Spelmuziek Studio: per diersoort een eigen kleur, achtergrond en banner, 14 zelfgetekende dieren in verschillende houdingen, tekeningen bij ontbrekende foto's. Betere weergave op mobiel. Hersteld: de hondennaam "Tica" telde niet meer als kattenstamboom (TICA). |
 | 2026-11-24 | **Zoekprofielen** (één klik, teller voor nieuwe dieren), filters op **kleur, vacht, gezondheid/medicatie** en meerdere rassen, alle bronkenmerken in het detailvenster, schermafbeeldingen in de README met automatische update |
 | 2026-11-23 | Marktplaats via de officiële API, Ik zoek baas en Verhuisdieren via de sitemap |
