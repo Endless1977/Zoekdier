@@ -89,6 +89,23 @@ def main():
         pg.wait_for_timeout(300)
         pg.locator("#filters").screenshot(path=f"{UIT}/5-filters.png")
 
+        pg.keyboard.press("Escape")
+        pg.click('.tab[data-tab="overig"]')
+        pg.wait_for_timeout(1500)
+        pg.evaluate("window.scrollTo(0,0)")
+        pg.screenshot(path=f"{UIT}/7-overig.png")
+
+        # overzicht van alle zelfgetekende dieren
+        ids = pg.evaluate("[...document.querySelectorAll('#sprite symbol')].map(s => s.id).filter(i => !['pootje','bot','bolletje','veer','wortel'].includes(i))")
+        pg.evaluate("""ids => {
+          document.body.innerHTML = document.querySelector('#sprite').outerHTML +
+            '<div id=vel style="display:grid;grid-template-columns:repeat(7,180px);gap:10px;padding:16px;width:max-content">' +
+            ids.map(i => `<div style="background:linear-gradient(180deg,#0d2048,#081634);border:1px solid rgba(80,165,255,.4);border-radius:14px;padding:6px 6px 8px;text-align:center;font:600 14px Barlow,sans-serif;color:#8ea8cf">
+              <svg viewBox="0 0 200 160" style="width:168px;height:134px"><use href="#${i}"/></svg><div>${i.replace('-', ' ')}</div></div>`).join('') + '</div>';
+        }""", ids)
+        pg.wait_for_timeout(300)
+        pg.locator("#vel").screenshot(path=f"{UIT}/8-tekeningen.png")
+
         mob = pagina(390, 844, mobiel=True)
         mob.screenshot(path=f"{UIT}/6-mobiel.png")
         b.close()

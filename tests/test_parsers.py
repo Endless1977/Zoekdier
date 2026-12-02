@@ -111,3 +111,10 @@ from ikzoekbaas import _uniek_grootste
 f = _uniek_grootste(["https://c/a/_330x285_crop/X.png?s=1", "https://c/a/_800x550_crop/X.png?s=1", "https://c/a/_519x453_crop/Y.jpg"])
 assert f == ["https://c/a/_800x550_crop/X.png?s=1", "https://c/a/_519x453_crop/Y.jpg"], f
 print("kenmerken tests ok")
+
+# ---- 'Tica' als naam is geen kattenstamboom ----
+x = beoordeel_alles([{"id": "t", "soort": "hond", "naam": "Tica", "ras": "Mix", "beschrijving": "Dit is Tica", "fotos": ["f"], "aanbieder": {"type": "asiel"}}])[0]
+assert not any("Kattenstamboom" in r["tekst"] for r in x["betrouwbaarheid"]["redenen"]), x
+x = beoordeel_alles([{"id": "t2", "soort": "kat", "naam": "Mimi", "beschrijving": "Met TICA stamboom", "fotos": ["f"], "aanbieder": {"type": "cattery"}}])[0]
+assert any("Kattenstamboom" in r["tekst"] for r in x["betrouwbaarheid"]["redenen"])
+print("tica test ok")

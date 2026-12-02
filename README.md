@@ -13,6 +13,7 @@
 | | |
 |---|---|
 | **Tabs** | Honden · Katten · Vogels · Overig, met het aantal dieren per tab |
+| **Uiterlijk** | Donker gloeithema in de stijl van Spelmuziek Studio. Elke diersoort heeft een eigen kleur (honden oranje, katten paars, vogels groen, overig blauw), een eigen achtergrond en een banner met drie zelfgetekende dieren. Heeft een dier geen foto, dan staat er een tekening van die soort. |
 | **Zoekprofielen** | Leg ras(sen), kleur, vacht, gezondheid/medicatie, zoekstraal vanaf postcode, max. prijs en meer vast. Eén klik toont alle passende dieren, met een teller voor nieuwe dieren sinds de vorige keer. |
 | **Filters** | Zoekwoord, meerdere rassen, kleur, vacht, gezondheid, afstand (postcode/plaats of 📍 je locatie), beschikbaar/gereserveerd, max. gegadigden, prijs, type aanbieder, minimale betrouwbaarheid, alleen met foto's |
 | **Aanbieder** | Asiel · herplaatsing · **kennel** · **cattery (katterie)** · kwekerij · particulier · handelaar |
@@ -30,6 +31,13 @@ Klik op **＋ Nieuw zoekprofiel**, of stel de filters in en klik op **💾 Bewaa
 Het profiel toont het aantal treffers, en bij een volgend bezoek ook hoeveel er **nieuw** zijn.
 
 ![Resultaten van een zoekprofiel](docs/screenshots/4-profiel-resultaten.png)
+
+### Eigen sfeer per diersoort
+![Tab Overig](docs/screenshots/7-overig.png)
+
+Alle tekeningen zijn zelf gemaakt (in `assets/dieren.svg`): katten en honden die zitten, liggen en staan, vogels op een tak en in de lucht, een papegaai, konijnen (zittend en liggend), een cavia, een hamster en een schildpad.
+
+![Tekeningen](docs/screenshots/8-tekeningen.png)
 
 ### Detailvenster en betrouwbaarheid
 ![Detail](docs/screenshots/2-detail.png)
@@ -60,6 +68,7 @@ GitHub Action "Schermafbeeldingen" (na elke wijziging van de app + wekelijks)
 | Bestand | Taak |
 |---|---|
 | `index.html` | de hele app (één bestand, geen build nodig) |
+| `assets/dieren.svg` | zelfgetekende dieren (SVG-sprite) voor de tabs, de banners, de achtergrond en als vervanger van een foto |
 | `scraper/adapters/*.py` | uitlezers per bron |
 | `scraper/kenmerken.py` | kleur, vacht, gezondheid en medicatie uit de kenmerken en de tekst. Houdt rekening met ontkenningen zoals "FIV negatief" of "geen medicatie". |
 | `scraper/scoring.py` | betrouwbaarheid, broodfokkersignalen, type aanbieder |
@@ -99,6 +108,7 @@ python tools/screenshots.py    # schermafbeeldingen (pip install playwright)
 ## Wijzigingen
 | Datum | Wijziging |
 |---|---|
+| 2026-12-03 | **Nieuw uiterlijk** in de stijl van Spelmuziek Studio: per diersoort een eigen kleur, achtergrond en banner, 14 zelfgetekende dieren in verschillende houdingen, tekeningen bij ontbrekende foto's. Betere weergave op mobiel. Hersteld: de hondennaam "Tica" telde niet meer als kattenstamboom (TICA). |
 | 2026-11-24 | **Zoekprofielen** (één klik, teller voor nieuwe dieren), filters op **kleur, vacht, gezondheid/medicatie** en meerdere rassen, alle bronkenmerken in het detailvenster, schermafbeeldingen in de README met automatische update |
 | 2026-11-23 | Marktplaats via de officiële API, Ik zoek baas en Verhuisdieren via de sitemap |
 | 2026-11-23 | Eerste versie: tabs, filters, betrouwbaarheid, broodfokkerknop, GitHub Action |

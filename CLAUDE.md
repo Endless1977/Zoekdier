@@ -12,3 +12,5 @@ Overig:
 - Gebruik in schermafbeeldingen en voorbeelden een neutrale plaats (bijv. Utrecht), niet het adres van de eigenaar.
 - Marktplaats alleen via de officiële API, nooit scrapen.
 - Het wapen (`assets/wapen.svg`) staat in de kop van de app.
+- Stijl: donker gloeithema zoals Spelmuziek Studio (Endless1977/Muziek-ontwikkel-app). De accentkleur per tab gaat via `body[data-tab]` en `--acc`.
+- Tekeningen staan als `<symbol>` in `assets/dieren.svg` (viewBox 0 0 200 160) en worden met `dier(id)` gebruikt. Een nieuw dier zet je in `SCENE`/`POSES`/`poseVoor` en in de README.

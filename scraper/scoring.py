@@ -21,7 +21,8 @@ BASIS = {
 # (regex, punten, uitleg)  — positief
 PLUS = [
     (r"\b(stamboom|nhsb|raad van beheer|fci)\b", 15, "Stamboom / Raad van Beheer genoemd"),
-    (r"\b(fife|felikat|tica|wcf|cfa|stamboomkat)\b", 15, "Kattenstamboom (FIFe/Felikat/TICA) genoemd"),
+    # 'Tica' is ook een dierennaam: TICA/WCF/CFA alleen samen met stamboom/registratie
+    (r"\b(fife|felikat|stamboomkat)\b|\b(tica|wcf|cfa)\b.{0,30}(stamboom|registr|pedigree)|(stamboom|registr|pedigree).{0,30}\b(tica|wcf|cfa)\b", 15, "Kattenstamboom (FIFe/Felikat/TICA) genoemd"),
     (r"\brasvereniging\b|\bverenigingsfokreglement\b", 10, "Lid van rasvereniging"),
     (r"\bubn\b", 10, "UBN-nummer genoemd (wettelijk verplicht voor fokkers)"),
     (r"\b(gechipt|chipnummer|528\d{6,})\b", 5, "Chip genoemd"),
