@@ -1,17 +1,17 @@
 {
- "gegenereerd": "2026-12-04T08:12:16+00:00",
+ "gegenereerd": "2026-12-04T21:05:34+00:00",
  "bronnen": [
   {
    "bron": "Verhuisdieren.nl",
    "aantal": 2279,
    "nieuw_detail": 350,
-   "nog_te_doen": 13400,
+   "nog_te_doen": 13033,
    "ok": true
   },
   {
    "bron": "Ik zoek baas (Dierenbescherming)",
-   "aantal": 681,
-   "nieuw_detail": 288,
+   "aantal": 668,
+   "nieuw_detail": 76,
    "nog_te_doen": 0,
    "ok": true
   },
