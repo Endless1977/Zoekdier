@@ -382,6 +382,10 @@
 51.5851,
 4.7614
 ],
+"bree": [
+51.8904,
+4.5123
+],
 "brielle": [
 51.9067,
 4.1668
@@ -863,6 +867,7 @@
 4.2692
 ],
 "hamont": null,
+"hamont-achel": null,
 "haps": [
 51.6923,
 5.8614
@@ -879,6 +884,7 @@
 51.8326,
 4.8524
 ],
+"harelbeke": null,
 "haren gn": [
 53.1704,
 6.601
@@ -1035,6 +1041,7 @@
 52.177,
 5.1723
 ],
+"holsbeek": null,
 "holthees": [
 51.578,
 6.0051
@@ -1409,7 +1416,9 @@
 ],
 "manama": null,
 "mandamados": null,
+"mandamados/ lesvos": null,
 "mandamados/lesbos": null,
+"mandamados/lesvos": null,
 "marbella": null,
 "mariakerke": null,
 "martos spanje": null,
@@ -1500,6 +1509,10 @@
 "moordrecht": [
 51.9951,
 4.6595
+],
+"muiden": [
+52.3477,
+5.0709
 ],
 "muizen": null,
 "muntendam": [
@@ -1966,6 +1979,10 @@
 52.6624,
 4.7861
 ],
+"sint-gillis-waas": [
+51.8251,
+4.6523
+],
 "sint-katelijne-waver": [
 51.6571,
 5.3781
@@ -1987,6 +2004,10 @@
 5.4689
 ],
 "sint-pauwels": [
+51.6571,
+5.3781
+],
+"sint-truiden": [
 51.6571,
 5.3781
 ],
@@ -2400,6 +2421,10 @@
 51.9575,
 5.9707
 ],
+"westwoud": [
+52.6795,
+5.1339
+],
 "wetsens": [
 53.3475,
 6.036
@@ -2407,6 +2432,10 @@
 "wezep": [
 52.4568,
 5.9897
+],
+"wie weet tot snel!": [
+52.7441,
+5.2381
 ],
 "wierden": [
 52.3444,
@@ -2431,6 +2460,10 @@
 "wijngaarden": [
 51.8506,
 4.7718
+],
+"wilhelminaoord": [
+52.8627,
+6.1605
 ],
 "willemstad": [
 51.6877,
@@ -2484,6 +2517,7 @@
 52.939,
 5.637
 ],
+"wuustwezel": null,
 "xanthi": null,
 "xánthi": null,
 "zaandam": [
