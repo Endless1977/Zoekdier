@@ -1261,6 +1261,7 @@
 51.2389,
 3.956
 ],
+"koksijde": null,
 "komotini": null,
 "kootwijkerbroek": [
 52.1537,
@@ -1355,6 +1356,7 @@
 51.8645,
 5.862
 ],
+"leopoldsburg": null,
 "lesbos, griekenland": null,
 "lesvos": null,
 "leunen": [
@@ -1588,6 +1590,10 @@
 "naaldwijk": [
 51.9935,
 4.2093
+],
+"nederweert": [
+51.2944,
+5.7733
 ],
 "neede": [
 52.1476,
@@ -2212,6 +2218,10 @@
 52.6134,
 4.817
 ],
+"strijen": [
+51.7496,
+4.5441
+],
 "strumica": null,
 "susteren": [
 51.085,
@@ -2512,6 +2522,10 @@
 "wateringen": [
 52.0191,
 4.2796
+],
+"weerselo": [
+52.3444,
+6.8666
 ],
 "weert": [
 51.2336,
