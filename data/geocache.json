@@ -338,6 +338,10 @@
 52.4392,
 5.6849
 ],
+"biest-houtakker": [
+51.5072,
+5.1568
+],
 "bilthoven": [
 52.1405,
 5.2072
@@ -469,6 +473,10 @@
 "capelle aan den ijssel": [
 51.9349,
 4.5801
+],
+"castricum": [
+52.5567,
+4.6754
 ],
 "chaam": [
 51.5014,
@@ -987,11 +995,19 @@
 52.7083,
 5.1007
 ],
+"hazerswoude-rijndijk": [
+52.1254,
+4.5941
+],
 "hazerswoudedorp": null,
 "hechtel-eksel": null,
 "hedel": [
 51.7538,
 5.2581
+],
+"heel": [
+51.1854,
+5.8865
 ],
 "heemskerk": [
 52.5125,
@@ -1077,6 +1093,10 @@
 "hensbroek": [
 52.6534,
 4.8959
+],
+"herkingen": [
+51.7098,
+4.0796
 ],
 "herselt": null,
 "herwen": [
@@ -1210,6 +1230,10 @@
 "hurdegaryp": [
 53.2146,
 5.9522
+],
+"ijhorst": [
+52.6503,
+6.2996
 ],
 "ijmuiden": [
 52.4555,
@@ -1698,6 +1722,10 @@
 "nieuwerkerk aan den ijssel": [
 51.9656,
 4.6183
+],
+"nieuwkuijk": [
+51.6933,
+5.1784
 ],
 "nieuwleusen": [
 52.5769,
@@ -2821,6 +2849,7 @@
 53.117,
 6.3342
 ],
+"zoersel": null,
 "zoetermeer": [
 52.0609,
 4.4898
